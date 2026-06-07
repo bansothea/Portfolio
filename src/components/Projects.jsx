@@ -1,20 +1,19 @@
 import { useState, useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
 import {
-  FiGithub, FiExternalLink, FiShoppingBag, FiClipboard,
-  FiMessageSquare, FiHome, FiBarChart2, FiCoffee,
+  FiClipboard, FiMessageSquare, FiHome, FiBarChart2, FiCoffee, FiExternalLink,
 } from 'react-icons/fi';
+import { GiShuttlecock } from 'react-icons/gi';
 
 const projects = [
   {
-    title: 'E-Commerce Platform',
+    title: 'Leng Sei — Badminton Community',
     description:
-      'A full-featured online store with product management, cart, payments (Stripe), user auth, and an admin dashboard. Handles real-time inventory updates.',
-    icon: <FiShoppingBag className="text-6xl" />,
-    tags: ['React', 'Node.js', 'MongoDB', 'Stripe', 'Redux'],
-    gradient: 'from-violet-600 to-purple-700',
-    github: 'https://github.com',
-    live: 'https://github.com',
+      'A community platform for badminton players to find courts, join sessions, view player profiles, and explore venues on an interactive map.',
+    icon: <GiShuttlecock className="text-6xl" />,
+    tags: ['React', 'Supabase', 'Tailwind', 'Leaflet', 'React Router'],
+    gradient: 'from-green-500 to-emerald-600',
+    live: 'https://lengsei.netlify.app/',
     featured: true,
   },
   {
@@ -24,8 +23,6 @@ const projects = [
     icon: <FiClipboard className="text-6xl" />,
     tags: ['Next.js', 'TypeScript', 'PostgreSQL', 'Socket.io'],
     gradient: 'from-fuchsia-600 to-pink-700',
-    github: 'https://github.com',
-    live: 'https://github.com',
     featured: true,
   },
   {
@@ -35,8 +32,6 @@ const projects = [
     icon: <FiMessageSquare className="text-6xl" />,
     tags: ['React', 'Express', 'OpenAI API', 'Firebase'],
     gradient: 'from-cyan-600 to-blue-700',
-    github: 'https://github.com',
-    live: 'https://github.com',
     featured: false,
   },
   {
@@ -46,8 +41,6 @@ const projects = [
     icon: <FiHome className="text-6xl" />,
     tags: ['Next.js', 'Tailwind', 'GraphQL', 'Mapbox'],
     gradient: 'from-orange-500 to-rose-600',
-    github: 'https://github.com',
-    live: 'https://github.com',
     featured: false,
   },
   {
@@ -57,8 +50,6 @@ const projects = [
     icon: <FiBarChart2 className="text-6xl" />,
     tags: ['React', 'Python', 'FastAPI', 'Chart.js'],
     gradient: 'from-emerald-500 to-teal-600',
-    github: 'https://github.com',
-    live: 'https://github.com',
     featured: false,
   },
   {
@@ -68,13 +59,11 @@ const projects = [
     icon: <FiCoffee className="text-6xl" />,
     tags: ['Vue.js', 'Node.js', 'MySQL', 'Nodemailer'],
     gradient: 'from-amber-500 to-orange-600',
-    github: 'https://github.com',
-    live: 'https://github.com',
     featured: false,
   },
 ];
 
-const filters = ['All', 'React', 'Next.js', 'Node.js', 'TypeScript'];
+const filters = ['All', 'React', 'Next.js', 'Supabase', 'Tailwind'];
 
 export default function Projects() {
   const [active, setActive] = useState('All');
@@ -180,25 +169,19 @@ export default function Projects() {
                   ))}
                 </div>
 
-                {/* Links */}
-                <div className="flex gap-3 pt-3 border-t border-white/5">
-                  <a
-                    href={project.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-1.5 text-slate-400 hover:text-white text-sm transition-colors"
-                  >
-                    <FiGithub /> Code
-                  </a>
-                  <a
-                    href={project.live}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-1.5 text-violet-400 hover:text-violet-300 text-sm transition-colors ml-auto"
-                  >
-                    Live Demo <FiExternalLink />
-                  </a>
-                </div>
+                {project.live && (
+                  <div className="pt-3 border-t border-white/5">
+                    <a
+                      href={project.live}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 text-violet-400 hover:text-violet-300 text-sm font-medium transition-colors"
+                    >
+                      Visit Site <FiExternalLink />
+                    </a>
+                  </div>
+                )}
+
               </div>
             </motion.div>
           ))}
